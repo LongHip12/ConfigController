@@ -1,11 +1,5 @@
--- ╔══════════════════════════════════════════╗
--- ║         Lonely Hub — Loader              ║
--- ║         Game : Blox Fruit                ║
--- ╚══════════════════════════════════════════╝
+local API_URL = "http://lonelyhubsyncc.onrender.com"
 
-local API_URL = "http://YOUR_SERVER_IP:5000"   -- << ĐỔI THÀNH URL SERVER CỦA BẠN
-
--- ── Services ────────────────────────────────────────────────────
 local HttpService = game:GetService("HttpService")
 local Players     = game:GetService("Players")
 local RunService  = game:GetService("RunService")
@@ -14,31 +8,34 @@ local player   = Players.LocalPlayer
 local username = player.Name
 local myKey    = nil
 
--- ── HTTP helpers ─────────────────────────────────────────────────
 local function post(path, body)
     local ok, res = pcall(function()
-        return HttpService:PostAsync(
-            API_URL .. path,
-            HttpService:JSONEncode(body),
-            Enum.HttpContentType.ApplicationJson,
-            false
-        )
+        return request({
+            Url = API_URL .. path,
+            Method = "POST",
+            Headers = {
+                ["Content-Type"] = "application/json"
+            },
+            Body = HttpService:JSONEncode(body)
+        })
     end)
     if not ok then warn("[LonelyHub] POST " .. path .. " lỗi: " .. tostring(res)) return nil end
-    local ok2, decoded = pcall(HttpService.JSONDecode, HttpService, res)
+    local ok2, decoded = pcall(HttpService.JSONDecode, HttpService, res.Body)
     return ok2 and decoded or nil
 end
 
 local function get(path)
     local ok, res = pcall(function()
-        return HttpService:GetAsync(API_URL .. path, true)
+        return request({
+            Url = API_URL .. path,
+            Method = "GET"
+        })
     end)
     if not ok then return nil end
-    local ok2, decoded = pcall(HttpService.JSONDecode, HttpService, res)
+    local ok2, decoded = pcall(HttpService.JSONDecode, HttpService, res.Body)
     return ok2 and decoded or nil
 end
 
--- ── STEP 1: Đăng ký / lấy key ───────────────────────────────────
 print("[LonelyHub] Đang kết nối " .. API_URL .. " ...")
 local reg = post("/register", { username = username })
 if not reg or not reg.key then
@@ -55,7 +52,6 @@ print("║  Key  : " .. myKey)
 print("║  Web  : " .. API_URL)
 print("╚════════════════════════════════════╝")
 
--- ── STEP 2: Load LonelyLib ───────────────────────────────────────
 local Library = loadstring(game:HttpGet(
     "https://raw.githubusercontent.com/LongHip12/LonelyLib/refs/heads/main/main.lua"
 ))()
@@ -116,36 +112,28 @@ local Window = Library:CreateWindow({
     KeyBind  = Enum.KeyCode.LeftControl,
 })
 
--- ── STEP 3: Lấy config từ server ────────────────────────────────
 local configData = get("/config")
 if not configData or not configData.tabs then
     warn("[LonelyHub] Không lấy được config!")
     return
 end
 
--- ── STEP 4: Dựng UI, lưu refs, theo dõi button clicks ───────────
--- ElementRefs[key] = { etype, labelObj? }
--- ButtonClicks[key] = số lần click
 local ElementRefs  = {}
 local ButtonClicks = {}
 
--- Thu thập tất cả values hiện tại từ Toggles + Options
 local function collectAllValues()
     local vals = {}
 
-    -- Toggles
     if Toggles then
         for key, obj in pairs(Toggles) do
             pcall(function() vals[key] = obj.Value end)
         end
     end
 
-    -- Options (sliders, dropdowns, inputs, keybinds)
     if Options then
         for key, obj in pairs(Options) do
             pcall(function()
                 local v = obj.Value
-                -- Keybind: chuyển thành tên string
                 if typeof(v) == "EnumItem" then
                     v = tostring(v.Name)
                 end
@@ -154,7 +142,6 @@ local function collectAllValues()
         end
     end
 
-    -- Button click counts
     for key, count in pairs(ButtonClicks) do
         vals["btn_" .. key .. "_clicks"] = count
     end
@@ -162,7 +149,6 @@ local function collectAllValues()
     return vals
 end
 
--- Gửi tất cả values lên server
 local function pushToWeb(showNotif)
     local vals = collectAllValues()
     local resp = post("/values/" .. username, {
@@ -189,7 +175,6 @@ local function buildElement(sectionObj, el)
             Description = el.desc,
             Default     = el.value == true,
             Callback    = function(v)
-                -- TODO: áp dụng toggle vào game
             end,
         })
         ElementRefs[key] = { etype = "toggle" }
@@ -201,7 +186,6 @@ local function buildElement(sectionObj, el)
             Max      = el.max or 100,
             Default  = tonumber(el.value) or el.min or 0,
             Callback = function(v)
-                -- TODO: áp dụng slider vào game
             end,
         })
         ElementRefs[key] = { etype = "slider" }
@@ -261,7 +245,6 @@ local function buildElement(sectionObj, el)
             Title    = el.label,
             Callback = function()
                 ButtonClicks[key] = (ButtonClicks[key] or 0) + 1
-                -- TODO: xử lý button click
             end,
         })
         ElementRefs[key] = { etype = "button" }
@@ -296,7 +279,6 @@ local function buildElement(sectionObj, el)
     end
 end
 
--- Dựng toàn bộ tabs từ config
 for _, tab in ipairs(configData.tabs) do
     local tabObj = Window:AddTab(tab.label or tab.id)
     if tab.sections then
@@ -316,14 +298,11 @@ for _, tab in ipairs(configData.tabs) do
     end
 end
 
--- ── Tab Web Sync (luôn ở cuối) ───────────────────────────────────
 local WebTab  = Window:AddTab("Web Sync")
 local WebSec  = WebTab:AddLeftGroupbox("Web Control")
 
--- Label hiện trạng thái
 local StatusLabel = WebSec:AddLabel("Status: Connecting...")
 
--- Nút push thủ công
 WebSec:AddButton({
     Title    = "Push Data to Web",
     Callback = function()
@@ -333,7 +312,6 @@ WebSec:AddButton({
     end,
 })
 
--- Nút push auto (toggle bật/tắt auto-push mỗi 1s)
 local AutoPushEnabled = false
 WebSec:AddToggle("auto_push_web", {
     Title   = "Auto Push Every 1s",
@@ -346,7 +324,6 @@ WebSec:AddToggle("auto_push_web", {
 WebSec:AddLabel("Key: " .. myKey)
 WebSec:AddLabel("Server: " .. API_URL)
 
--- ── STEP 5: Heartbeat + auto SetValue + auto Push mỗi 1 giây ────
 local lastValues = {}
 local timer = 0
 
@@ -355,19 +332,15 @@ RunService.Heartbeat:Connect(function(dt)
     if timer < 1 then return end
     timer = 0
 
-    -- 5a. Heartbeat
     post("/heartbeat", { username = username, key = myKey })
 
-    -- 5b. Auto Push nếu bật
     if AutoPushEnabled then
         pushToWeb(false)
     end
 
-    -- 5c. GET /values → SetValue các element nếu web có thay đổi
     local resp = get("/values/" .. username .. "?key=" .. HttpService:UrlEncode(myKey))
     if not resp or not resp.values then return end
 
-    -- Chỉ sync nếu web_control = true (web đang điều khiển script)
     if not resp.web_control then return end
 
     for key, newVal in pairs(resp.values) do
@@ -404,7 +377,6 @@ RunService.Heartbeat:Connect(function(dt)
     StatusLabel:SetText("Status: Online — " .. os.date("%H:%M:%S"))
 end)
 
--- Push lần đầu ngay khi load xong
 task.delay(2, function()
     pushToWeb(false)
     StatusLabel:SetText("Status: Ready — " .. os.date("%H:%M:%S"))
