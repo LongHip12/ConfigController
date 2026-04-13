@@ -13,38 +13,134 @@
             { "type": "toggle",  "key": "main_toggle1", "label": "Toggle", "value": false },
             { "type": "toggle",  "key": "main_toggle2", "label": "Toggle", "desc": "This is toggle with description", "value": false },
             { "type": "button",  "key": "main_button1", "label": "Button" },
-            { "type": "slider",  "key": "main_slider1", "label": "Slider",  "min": 16, "max": 200, "value": 50 },
-            { "type": "dropdown","key": "main_dropdown","label": "Dropdown","options": ["Options 1","Options 2","Options 3","Options 4"],"value": "Options 1" },
-            { "type": "input",   "key": "main_input",   "label": "Input",   "placeholder": "Input Here", "value": "" },
-            { "type": "label",   "key": "main_label1",  "label": "Label",   "value": "Label Value" },
+            { "type": "slider",  "key": "main_slider1", "label": "Slider",  "min": 16,  "max": 200,  "value": 50 },
+            {
+              "type": "slider_dropdown",
+              "key": "main_slider_group",
+              "label": "Slider Dropdown",
+              "sliders": [
+                { "key": "main_dropslider1", "label": "Slider 1", "min": 1,   "max": 200,  "value": 50 },
+                { "key": "main_dropslider2", "label": "Slider 2", "min": 100, "max": 500,  "value": 120 },
+                { "key": "main_dropslider3", "label": "Slider 3", "min": 1,   "max": 1000, "value": 50 }
+              ]
+            },
+            {
+              "type": "dropdown",
+              "key": "main_dropdown",
+              "label": "Dropdown",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": "Options 1"
+            },
+            {
+              "type": "dropdown_search",
+              "key": "main_search_dropdown",
+              "label": "Dropdown With Search",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": "Options 1"
+            },
+            {
+              "type": "multi_dropdown",
+              "key": "main_multi_dropdown",
+              "label": "Multi Dropdown",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": ["Options 1", "Options 2"]
+            },
+            {
+              "type": "multi_dropdown_search",
+              "key": "main_multi_search_dropdown",
+              "label": "Multi Dropdown With Search",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": ["Options 1"]
+            },
+            { "type": "input",   "key": "main_input",   "label": "Input",   "placeholder": "Input Here", "value": "hi" },
+            { "type": "label",   "key": "main_label1",  "label": "Label",   "value": "Label" },
             { "type": "keybind", "key": "main_keybind", "label": "Keybind", "value": "F" }
           ]
         },
         {
           "title": "Section 2",
           "elements": [
-            { "type": "toggle",  "key": "main2_toggle1", "label": "Auto Farm",   "value": false },
-            { "type": "toggle",  "key": "main2_toggle2", "label": "Auto Quest",  "value": false },
-            { "type": "slider",  "key": "main2_slider1", "label": "Walk Speed",  "min": 16, "max": 500, "value": 16 },
-            { "type": "slider",  "key": "main2_slider2", "label": "Jump Power",  "min": 50, "max": 500, "value": 50 },
-            { "type": "dropdown","key": "main2_dropdown","label": "Target Boss", "options": ["None","Gorilla King","Saber Expert","Greybeard"],"value": "None" },
-            { "type": "keybind", "key": "main2_keybind", "label": "Toggle Farm", "value": "G" }
+            { "type": "toggle",  "key": "main2_toggle1", "label": "Toggle", "value": false },
+            { "type": "toggle",  "key": "main2_toggle2", "label": "Toggle", "desc": "This is toggle with description", "value": false },
+            { "type": "button",  "key": "main2_button1", "label": "Button" },
+            { "type": "slider",  "key": "main2_slider1", "label": "Slider", "min": 16, "max": 200, "value": 50 },
+            {
+              "type": "dropdown",
+              "key": "main2_dropdown",
+              "label": "Dropdown",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": "Options 1"
+            },
+            {
+              "type": "dropdown_search",
+              "key": "main2_search_dropdown",
+              "label": "Dropdown With Search",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": "Options 1"
+            },
+            {
+              "type": "multi_dropdown",
+              "key": "main2_multi_dropdown",
+              "label": "Multi Dropdown",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": ["Options 1", "Options 2"]
+            },
+            {
+              "type": "multi_dropdown_search",
+              "key": "main2_multi_search_dropdown",
+              "label": "Multi Dropdown With Search",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": ["Options 1"]
+            },
+            { "type": "input",   "key": "main2_input",   "label": "Input",   "placeholder": "Input Here", "value": "" },
+            { "type": "label",   "key": "main2_label1",  "label": "Label",   "value": "Label" },
+            { "type": "keybind", "key": "main2_keybind", "label": "Keybind", "value": "F" }
           ]
         }
       ]
     },
     {
-      "id": "combat",
-      "label": "Combat",
+      "id": "tab2",
+      "label": "Tab 2",
       "sections": [
         {
-          "title": "Auto Attack",
+          "title": "Section 3",
           "elements": [
-            { "type": "toggle",  "key": "combat_autoatk","label": "Auto Attack",  "value": false },
-            { "type": "toggle",  "key": "combat_aimbot", "label": "Aimbot",       "value": false },
-            { "type": "slider",  "key": "combat_range",  "label": "Attack Range", "min": 10, "max": 200, "value": 40 },
-            { "type": "dropdown","key": "combat_mode",   "label": "Attack Mode",  "options": ["Nearest","Lowest HP","Highest HP"],"value": "Nearest" },
-            { "type": "keybind", "key": "combat_key",    "label": "Attack Key",   "value": "E" }
+            { "type": "toggle",  "key": "tab2_toggle1", "label": "Toggle", "value": false },
+            { "type": "toggle",  "key": "tab2_toggle2", "label": "Toggle", "desc": "This is toggle with description", "value": false },
+            { "type": "button",  "key": "tab2_button1", "label": "Button" },
+            { "type": "slider",  "key": "tab2_slider1", "label": "Slider", "min": 16, "max": 200, "value": 50 },
+            {
+              "type": "dropdown",
+              "key": "tab2_dropdown",
+              "label": "Dropdown",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": "Options 1"
+            },
+            {
+              "type": "dropdown_search",
+              "key": "tab2_search_dropdown",
+              "label": "Dropdown With Search",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": "Options 1"
+            },
+            {
+              "type": "multi_dropdown",
+              "key": "tab2_multi_dropdown",
+              "label": "Multi Dropdown",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": ["Options 1", "Options 2"]
+            },
+            {
+              "type": "multi_dropdown_search",
+              "key": "tab2_multi_search_dropdown",
+              "label": "Multi Dropdown With Search",
+              "options": ["Options 1", "Options 2", "Options 3", "Options 4"],
+              "value": ["Options 1"]
+            },
+            { "type": "input",   "key": "tab2_input",   "label": "Input",   "placeholder": "Input Here", "value": "" },
+            { "type": "label",   "key": "tab2_label1",  "label": "Label",   "value": "Label" },
+            { "type": "keybind", "key": "tab2_keybind", "label": "Keybind", "value": "F" }
           ]
         }
       ]
