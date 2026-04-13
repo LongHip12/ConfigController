@@ -1,0 +1,53 @@
+{
+  "title": "Lonely Hub",
+  "game": "Blox Fruit",
+  "logo_url": "https://i.imgur.com/xY7M2iE.jpeg",
+  "tabs": [
+    {
+      "id": "main",
+      "label": "Main",
+      "sections": [
+        {
+          "title": "Section 1",
+          "elements": [
+            { "type": "toggle",  "key": "main_toggle1", "label": "Toggle", "value": false },
+            { "type": "toggle",  "key": "main_toggle2", "label": "Toggle", "desc": "This is toggle with description", "value": false },
+            { "type": "button",  "key": "main_button1", "label": "Button" },
+            { "type": "slider",  "key": "main_slider1", "label": "Slider",  "min": 16, "max": 200, "value": 50 },
+            { "type": "dropdown","key": "main_dropdown","label": "Dropdown","options": ["Options 1","Options 2","Options 3","Options 4"],"value": "Options 1" },
+            { "type": "input",   "key": "main_input",   "label": "Input",   "placeholder": "Input Here", "value": "" },
+            { "type": "label",   "key": "main_label1",  "label": "Label",   "value": "Label Value" },
+            { "type": "keybind", "key": "main_keybind", "label": "Keybind", "value": "F" }
+          ]
+        },
+        {
+          "title": "Section 2",
+          "elements": [
+            { "type": "toggle",  "key": "main2_toggle1", "label": "Auto Farm",   "value": false },
+            { "type": "toggle",  "key": "main2_toggle2", "label": "Auto Quest",  "value": false },
+            { "type": "slider",  "key": "main2_slider1", "label": "Walk Speed",  "min": 16, "max": 500, "value": 16 },
+            { "type": "slider",  "key": "main2_slider2", "label": "Jump Power",  "min": 50, "max": 500, "value": 50 },
+            { "type": "dropdown","key": "main2_dropdown","label": "Target Boss", "options": ["None","Gorilla King","Saber Expert","Greybeard"],"value": "None" },
+            { "type": "keybind", "key": "main2_keybind", "label": "Toggle Farm", "value": "G" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "label": "Combat",
+      "sections": [
+        {
+          "title": "Auto Attack",
+          "elements": [
+            { "type": "toggle",  "key": "combat_autoatk","label": "Auto Attack",  "value": false },
+            { "type": "toggle",  "key": "combat_aimbot", "label": "Aimbot",       "value": false },
+            { "type": "slider",  "key": "combat_range",  "label": "Attack Range", "min": 10, "max": 200, "value": 40 },
+            { "type": "dropdown","key": "combat_mode",   "label": "Attack Mode",  "options": ["Nearest","Lowest HP","Highest HP"],"value": "Nearest" },
+            { "type": "keybind", "key": "combat_key",    "label": "Attack Key",   "value": "E" }
+          ]
+        }
+      ]
+    }
+  ]
+}
